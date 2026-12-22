@@ -4,7 +4,7 @@
 
 A consumer-safety agent for the **Nebius AI Builder Hackathon**. Photograph the label on a product in your home — RecallRadar reads the brand, model and lot code with **NVIDIA Nemotron 3.5 Super VL**, checks the official **CPSC, openFDA and NHTSA** recall records plus live **Tavily** search, and gives you a verdict with the evidence, a ready-to-send claim email, a checklist and a calendar reminder.
 
-- Live demo: `<deployed URL — see the submission>`
+- Live demo: **https://recallradar-app.vercel.app**
 - Model: `nvidia/Nemotron-3.5-Super-VL` hosted on **Nebius Token Factory** (public inference API, called directly — no third-party router)
 - License: MIT
 
@@ -130,6 +130,22 @@ npm run typecheck && npm run build
 | `TAVILY_API_KEY` | recommended | Tavily Search (`POST /search`). Without it the Tavily source is skipped and shown as not configured. |
 
 No key is ever sent to the browser: all model and search calls happen in server route handlers.
+
+## Deployment (Vercel Hobby)
+
+- Project: `wls723-6371s-projects/recallradar-ai` · production domain **https://recallradar-app.vercel.app** (also reachable at the claimed deployment alias `brisk-glacier-r45itot.tmp.now`).
+- Built from this repository's `main` with `vercel deploy --temporary` (anonymous build, then claimed into the account) — the same Next.js build as `npm run build`.
+- **Environment variables on Vercel:** add `TAVILY_API_KEY` (and `NEBIUS_API_KEY` once the Token Factory key arrives) in *Project → Settings → Environment Variables* (Production + Preview), then redeploy — or from the CLI after `vercel login`:
+
+  ```bash
+  vercel link --project recallradar-ai
+  vercel env add TAVILY_API_KEY production
+  vercel env add NEBIUS_API_KEY production   # optional: switches extraction + judgment to live Nemotron
+  vercel --prod
+  ```
+
+  Until `TAVILY_API_KEY` is set on Vercel the live deployment runs the Demo path: CPSC snapshot + live openFDA + live NHTSA work, Tavily is shown as *not configured*.
+- Note: `recallradar.vercel.app` and `recallradar-ai.vercel.app` were already taken by other projects, hence `recallradar-app.vercel.app`.
 
 ## API
 
