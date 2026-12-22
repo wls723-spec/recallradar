@@ -1,0 +1,32 @@
+{
+  "name": "recallradar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Snap the label. Know the recall. Claim the refund. A consumer-safety agent powered by NVIDIA Nemotron 3.5 Super VL on Nebius Token Factory, Tavily, and official CPSC / openFDA / NHTSA recall data.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev -p 3210",
+    "build": "next build",
+    "start": "next start -p 3210",
+    "typecheck": "tsc --noEmit",
+    "data:build": "node scripts/build-data.mjs",
+    "verify:apis": "node scripts/verify-apis.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.0"
+  }
+}
