@@ -171,7 +171,11 @@ export async function extractLabelWithNemotron(imageDataUrl: string | null, hint
       { role: "user", content: userParts },
     ],
     temperature: 0.1,
-    max_tokens: 900,
+    max_tokens: 1500,
+    // Nemotron 3.5 Super VL is a reasoning model: its hidden reasoning tokens count toward
+    // max_tokens and can consume the whole budget before the JSON starts (finish_reason=length,
+    // empty content). This step only reads a label, so turn thinking off for a fast, complete JSON.
+    chat_template_kwargs: { enable_thinking: false },
     response_format: {
       type: "json_schema",
       json_schema: { name: "label_extraction", strict: true, schema: EXTRACT_SCHEMA },
@@ -332,7 +336,8 @@ export async function judgeWithNemotron(
       { role: "user", content: userParts },
     ],
     temperature: 0.1,
-    max_tokens: 1400,
+    max_tokens: 2500,
+    chat_template_kwargs: { enable_thinking: false },
     response_format: {
       type: "json_schema",
       json_schema: { name: "recall_verdict", strict: true, schema: JUDGE_SCHEMA },
